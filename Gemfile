@@ -10,3 +10,7 @@ group :jekyll_plugins do
 end
 
 gem 'github-pages'
+
+# Windows local dev
+gem 'tzinfo-data', platforms: [:windows]
+gem 'wdm', '>= 0.1.0', platforms: [:windows]
