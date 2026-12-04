@@ -12,26 +12,32 @@ collection: portfolio
 **Continuous vascular access surveillance for hemodialysis patients.**
 Shah Lab, University of Maryland, Feb 2023 to present. Advisor: Prof. Sahil Shah. Clinical co-PI: Dr. Matthew Weir, Division of Nephrology, University of Maryland School of Medicine.
 
-<p class="quick-links"><a href="https://youtu.be/ZMXzoks5MnI">Demo video</a> · <a href="https://doi.org/10.1109/MWSCAS60917.2024.10658959">Paper (MWSCAS 2024)</a> · <a href="/files/VASPatch_Overview_Deck.pdf">Slide deck</a> · <a href="https://eng.umd.edu/news/story/umd-team-secures-200000-to-commercialize-wearable-vascular-monitor">UMD news story</a></p>
+<p class="quick-links"><a href="https://doi.org/10.1109/MWSCAS60917.2024.10658959">Paper (MWSCAS 2024)</a> · <a href="/files/VASPatch_Overview_Deck.pdf">Slide deck</a> · <a href="https://eng.umd.edu/news/story/umd-team-secures-200000-to-commercialize-wearable-vascular-monitor">UMD news story</a></p>
 
 <figure class="fig">
   <img src="/images/vaspatch/v2-exploded.jpg" alt="Exploded render of VASPatch V2: a clear domed enclosure, stacked circuit boards and battery, and a ring-shaped mount on a flexible electrode patch">
   <figcaption>VASPatch V2 (2026): a reusable electronic hub on a replaceable printed electrode patch.</figcaption>
 </figure>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/ZMXzoks5MnI" title="VASPatch demo video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<object class="pdf-embed" data="/files/VASPatch_Overview_Deck.pdf" type="application/pdf">
+  <p><a href="/files/VASPatch_Overview_Deck.pdf">Download the VASPatch slide deck (PDF)</a></p>
+</object>
+
 ## The problem
 
-Hemodialysis runs through a vascular access, usually an arteriovenous fistula or graft in the arm. Accesses narrow and clot, and most of that happens at home between clinic visits, where nobody is looking. Today it's caught by symptoms and physical exams, or after the access has already failed, which means emergency surgery and a catheter. About two in three patients go through an access failure every year.
+Hemodialysis runs through a vascular access, usually an arteriovenous fistula or graft in the arm. Accesses narrow and clot over time, and most of that happens at home between clinic visits. Today it is caught through symptoms and physical exams, or after the access has already failed, which means emergency surgery and a catheter. About two in three patients go through an access failure every year.
 
 ## The approach
 
-VASPatch is a self-applied patch that tracks access health continuously at home. A rechargeable hub snaps onto a replaceable printed electrode patch and combines bioimpedance, ECG, optical, motion, and thermal sensing. Processing happens on the device, and results go to a dashboard for the care team.
-
-The biggest lesson was not technical. We first built VASPatch as a cheaper, wearable Doppler ultrasound. Then I interviewed nephrologists, surgeons, nurses, and patients through NSF I-Corps and learned that dialysis clinics rarely use Doppler for surveillance, because a flow number alone doesn't tell them how to intervene. We had built it in an engineering lab, for an engineer. So VASPatch now tracks baseline-relative trends for each patient instead of absolute flow, which fits how clinicians actually make decisions.
+VASPatch is a self-applied patch that tracks access health continuously at home. A rechargeable hub snaps onto a replaceable printed electrode patch and combines bioimpedance, ECG, optical, motion, and thermal sensing. Processing happens on the device, and results go to a dashboard for the care team. Rather than reporting absolute flow, VASPatch tracks baseline-relative trends for each patient.
 
 ## Iterations
 
-**ECG board (2023).** My first lab project: a discrete-component ECG board, built while I was still learning circuit design and PCBs.
+**ECG board (2023).** My first lab project was a discrete-component ECG board, built while I was learning circuit design and PCBs.
 
 <div class="gallery">
   <figure>
@@ -42,24 +48,24 @@ The biggest lesson was not technical. We first built VASPatch as a cheaper, wear
     <video controls muted playsinline preload="none" poster="/images/vaspatch/ecg-board-test-2023-poster.jpg">
       <source src="/images/vaspatch/ecg-board-test-2023.mp4" type="video/mp4">
     </video>
-    <figcaption>First test with gel electrodes. It's an ECG if you squint (2023).</figcaption>
+    <figcaption>Testing the ECG board with gel electrodes (2023).</figcaption>
   </figure>
 </div>
 
-**V0 (early 2024).** Exploratory bioimpedance with gel electrodes and eval boards wired to an Arduino Nano BLE, to test the processing pipeline end to end. The cables and big electrodes made noise and SNR a constant fight, which pushed everything onto one board.
+**V0 (early 2024).** Exploratory bioimpedance with gel electrodes and eval boards wired to an Arduino Nano BLE, used to test the processing pipeline end to end. The cables and large electrodes limited noise performance and SNR, so the next step was a single integrated board.
 
 <div class="gallery">
   <figure>
     <img src="/images/vaspatch/v0-discrete-electrodes.jpg" alt="Four gel electrodes on a forearm, wired to an evaluation board on a desk" loading="lazy">
-    <figcaption>V0: discrete electrodes on the forearm, cabled to an eval board.</figcaption>
+    <figcaption>V0 with discrete electrodes on the forearm.</figcaption>
   </figure>
   <figure>
     <img src="/images/vaspatch/v0-pipeline-test.jpg" alt="Arduino Nano BLE on a breadboard, jumper-wired to an evaluation board" loading="lazy">
-    <figcaption>V0: testing embedded algorithms on an Arduino Nano BLE.</figcaption>
+    <figcaption>Testing embedded algorithms on an Arduino Nano BLE.</figcaption>
   </figure>
 </div>
 
-**V1 (late 2024 to early 2026).** The first integrated board: front ends, microcontroller, and BLE on one coin-cell-powered PCB, described in our [MWSCAS 2024 paper](https://doi.org/10.1109/MWSCAS60917.2024.10658959). V1 stayed in use through early 2026.
+**V1 (late 2024 to early 2026).** The first integrated board, with the front ends, microcontroller, and BLE on one coin-cell-powered PCB, described in our [MWSCAS 2024 paper](https://doi.org/10.1109/MWSCAS60917.2024.10658959).
 
 <div class="gallery">
   <figure>
@@ -68,19 +74,31 @@ The biggest lesson was not technical. We first built VASPatch as a cheaper, wear
   </figure>
   <figure>
     <img src="/images/vaspatch/v1-debug.jpg" alt="V1 board with jumper wires soldered to test points and a ribbon cable to a debug probe" loading="lazy">
-    <figcaption>Bring-up: jumper wires on test points, programmed and debugged through a J-Link.</figcaption>
+    <figcaption>Bring-up through test points and a J-Link.</figcaption>
   </figure>
   <figure>
     <img src="/images/vaspatch/v1-worn.jpg" alt="V1 board taped to a forearm with a flexible electrode strip" loading="lazy">
-    <figcaption>V1 on the forearm with a flexible electrode strip.</figcaption>
+    <figcaption>V1 with a flexible electrode strip.</figcaption>
   </figure>
   <figure>
     <img src="/images/vaspatch/v1-lab.jpg" alt="Me in a lab coat with my forearm raised, wearing the V1 device" loading="lazy">
     <figcaption>Wearing V1 at the Fischell Institute.</figcaption>
   </figure>
+  <figure>
+    <video controls muted playsinline preload="none" poster="/images/vaspatch/v1-healthy-demo-poster.jpg">
+      <source src="/images/vaspatch/v1-healthy-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>V1 demo on a healthy volunteer.</figcaption>
+  </figure>
+  <figure>
+    <video controls muted playsinline preload="none" poster="/images/vaspatch/v1-avf-demo-poster.jpg">
+      <source src="/images/vaspatch/v1-avf-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>V1 demo on a patient's arteriovenous fistula.</figcaption>
+  </figure>
 </div>
 
-**V2 (2026).** The clinical version, redesigned for the patient study. The hub shrank from 130 mm to about 30 mm and now sits in its own enclosure on a replaceable patch. The docking station for charging, programming, and calibration was designed alongside it.
+**V2 (2026).** The clinical version, redesigned for the patient study. The hub went from 130 mm to about 30 mm and now sits in its own enclosure on a replaceable patch. The docking station for charging, programming, and calibration was designed alongside it.
 
 <div class="gallery">
   <figure class="contain">
@@ -89,11 +107,11 @@ The biggest lesson was not technical. We first built VASPatch as a cheaper, wear
   </figure>
   <figure class="contain">
     <img src="/images/vaspatch/v1-v2-comparison.jpg" alt="Side-by-side renders of V1 and V2 on a forearm, with V1 spanning 130 mm and V2 about 30 mm" loading="lazy">
-    <figcaption>V1 (MVP, 130 mm) vs. V2 (clinical, 30 mm).</figcaption>
+    <figcaption>V1 (MVP) compared with V2 (clinical).</figcaption>
   </figure>
   <figure class="contain">
     <img src="/images/vaspatch/v2-dock.jpg" alt="Render of the docking station PCB with a V2 hub seated in it" loading="lazy">
-    <figcaption>V2 docking station for charging, programming, and calibration.</figcaption>
+    <figcaption>V2 docking station.</figcaption>
   </figure>
 </div>
 
@@ -106,18 +124,15 @@ The biggest lesson was not technical. We first built VASPatch as a cheaper, wear
 
 ## Validation
 
-In healthy volunteers under graded occlusion, VASPatch's flow index tracked clinical Doppler ultrasound closely: Spearman ρ = 0.98 against Doppler volumetric flow (n = 8). The hardware architecture is in our [MWSCAS 2024 paper](https://doi.org/10.1109/MWSCAS60917.2024.10658959).
+In healthy volunteers under graded occlusion, the VASPatch flow index correlated with clinical Doppler ultrasound at Spearman ρ = 0.98 against Doppler volumetric flow (n = 8). The hardware architecture is described in our [MWSCAS 2024 paper](https://doi.org/10.1109/MWSCAS60917.2024.10658959).
 
 ## Clinical translation
 
-- **Patient study (ongoing).** A $180K TEDCO Maryland Innovation Initiative award funds our first longitudinal study in hemodialysis patients with the University of Maryland Medical System. I was the lead writer. PIs: Prof. Shah and Dr. Weir.
-- **Patent.** U.S. patent application 19/569,422, filed March 2026 through UM Ventures.
-- **Customer discovery.** 32 NSF I-Corps interviews with nephrologists, vascular surgeons, dialysis staff, and patients.
-- **Regulatory.** Planning the FDA pathway with the Fischell Institute.
+A $180K TEDCO Maryland Innovation Initiative award funds our first longitudinal study in hemodialysis patients with the University of Maryland Medical System, which is ongoing. I was the lead writer on the proposal, with Prof. Shah and Dr. Weir as PIs. A U.S. patent application (19/569,422) was filed in March 2026 through UM Ventures. Through NSF I-Corps, I completed 32 interviews with nephrologists, vascular surgeons, dialysis staff, and patients, and we are planning the FDA pathway with the Fischell Institute.
 
 ## Recognition
 
-First place and the Steven H. Krosnick Prize ($20K) in the [2026 NIH/NIBIB DEBUT Challenge](https://venturewell.org/debut-2026-winners/), out of 119 teams from 64 universities. We presented at the BMES Annual Meeting in Orlando in October 2026. Earlier, the MWSCAS paper was named a Top Contribution at the conference.
+VASPatch won first place and the Steven H. Krosnick Prize ($20K) in the [2026 NIH/NIBIB DEBUT Challenge](https://venturewell.org/debut-2026-winners/), out of 119 teams from 64 universities, and we presented the work at the BMES Annual Meeting in Orlando in October 2026. The MWSCAS 2024 paper was also selected as a Top Contribution at the conference.
 
 <div class="gallery">
   <figure>
@@ -129,17 +144,3 @@ First place and the Steven H. Krosnick Prize ($20K) in the [2026 NIH/NIBIB DEBUT
     <figcaption>The team at BMES 2026.</figcaption>
   </figure>
 </div>
-
-<div class="video-embed">
-  <iframe src="https://www.youtube-nocookie.com/embed/ZMXzoks5MnI" title="VASPatch demo video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-</div>
-
-### Slide deck
-
-<object class="pdf-embed" data="/files/VASPatch_Overview_Deck.pdf" type="application/pdf">
-  <p><a href="/files/VASPatch_Overview_Deck.pdf">Download the VASPatch slide deck (PDF)</a></p>
-</object>
-
-## Team
-
-There were no grad students on the project, so it runs on undergrads. I've mentored five: one co-authored the MWSCAS paper, and three ran the healthy-volunteer study and co-presented the DEBUT-winning work. Faculty and advisors: Prof. Sahil Shah (PI), Dr. Matthew Weir (clinical co-PI), and Dr. Martha Wang (regulatory advisor, Fischell Institute).
