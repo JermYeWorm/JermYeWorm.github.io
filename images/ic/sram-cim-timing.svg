@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Bit-weighted discharge timing</title>
+  <desc id="d">Timing for one row, shown for 3 weight bits. The word line is held for 4 tau. Each bit column is released to discharge for a window proportional to its significance: 4 tau for bit 2, 2 tau for bit 1, 1 tau for bit 0. Charge sharing then merges the columns, and the accumulator adds the result to the running sum.</desc>
+  <style>
+    .lbl{font-size:13px;fill:#222;text-anchor:end}
+    .s{font-size:12px;fill:#555}
+    .c{text-anchor:middle}
+    .w{stroke:#222;stroke-width:2;fill:none}
+    .win{fill:#e3eefb}
+    .grid{stroke:#ddd;stroke-width:1;stroke-dasharray:3 3}
+  </style>
+
+  <!-- grid: t0=150, tau=100px -->
+  <path class="grid" d="M150 20V270M250 20V270M350 20V270M450 20V270M550 20V270M610 20V270M690 20V270"/>
+
+  <!-- WL -->
+  <text class="lbl" x="135" y="50">WL (input x)</text>
+  <path class="w" d="M110 55H150V30H550V55H730"/>
+  <text class="s c" x="350" y="25">analog level set by DAC</text>
+
+  <!-- bit 2 -->
+  <text class="lbl" x="135" y="100">bit 2 window</text>
+  <rect class="win" x="150" y="80" width="400" height="25"/>
+  <path class="w" d="M110 105H150V80H550V105H730"/>
+  <text class="s c" x="350" y="97">4τ</text>
+
+  <!-- bit 1 -->
+  <text class="lbl" x="135" y="150">bit 1 window</text>
+  <rect class="win" x="350" y="130" width="200" height="25"/>
+  <path class="w" d="M110 155H350V130H550V155H730"/>
+  <text class="s c" x="450" y="147">2τ</text>
+
+  <!-- bit 0 -->
+  <text class="lbl" x="135" y="200">bit 0 window</text>
+  <rect class="win" x="450" y="180" width="100" height="25"/>
+  <path class="w" d="M110 205H450V180H550V205H730"/>
+  <text class="s c" x="500" y="197">τ</text>
+
+  <!-- charge share -->
+  <text class="lbl" x="135" y="240">charge share</text>
+  <path class="w" d="M110 245H550V220H610V245H730"/>
+
+  <!-- accumulate -->
+  <text class="lbl" x="135" y="280">accumulate</text>
+  <path class="w" d="M110 285H610V260H690V285H730"/>
+
+  <!-- axis -->
+  <text class="s c" x="150" y="305">0</text>
+  <text class="s c" x="250" y="305">τ</text>
+  <text class="s c" x="350" y="305">2τ</text>
+  <text class="s c" x="450" y="305">3τ</text>
+  <text class="s c" x="550" y="305">4τ</text>
+  <text class="s" x="150" y="325">Discharge time ∝ 2<tspan baseline-shift="super" font-size="9">k</tspan>, so bit significance comes from timing, not from sizing the cells. 3 bits shown.</text>
+</svg>

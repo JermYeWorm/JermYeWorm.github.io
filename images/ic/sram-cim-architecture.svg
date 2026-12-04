@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SRAM compute-in-memory classifier architecture</title>
+  <desc id="d">An 8 by 8 MNIST image (64 pixels plus a bias) is converted by a DAC into word-line voltages, applied row by row to a 6T SRAM array holding the weights for 10 neurons. Bitline discharge performs the multiply, a charge-sharing accumulator sums rows, an ADC digitizes each neuron, and argmax in software picks the digit.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <style>
+    .box{fill:#f4f6f9;stroke:#444;stroke-width:1.5}
+    .hi{fill:#e3eefb;stroke:#1f5fa8;stroke-width:1.5}
+    .sw{fill:#fff;stroke:#888;stroke-width:1.5;stroke-dasharray:5 4}
+    .ln{stroke:#444;stroke-width:1.5;fill:none}
+    .h{font-size:15px;font-weight:bold;fill:#222}
+    .s{font-size:12px;fill:#555}
+    .c{text-anchor:middle}
+  </style>
+
+  <!-- input image -->
+  <g transform="translate(22,82)">
+    <rect x="0" y="0" width="96" height="96" fill="#fff" stroke="#444" stroke-width="1.5"/>
+    <g fill="#333">
+      <rect x="36" y="12" width="24" height="12"/><rect x="24" y="24" width="12" height="12"/><rect x="60" y="24" width="12" height="12"/>
+      <rect x="36" y="36" width="24" height="12"/><rect x="24" y="48" width="12" height="12"/><rect x="60" y="48" width="12" height="12"/>
+      <rect x="36" y="60" width="24" height="12"/><rect x="60" y="36" width="12" height="12" opacity=".35"/><rect x="24" y="72" width="12" height="12" opacity=".25"/>
+    </g>
+    <path d="M12 0V96M24 0V96M36 0V96M48 0V96M60 0V96M72 0V96M84 0V96M0 12H96M0 24H96M0 36H96M0 48H96M0 60H96M0 72H96M0 84H96" stroke="#ccc" stroke-width=".6"/>
+  </g>
+  <text class="h c" x="70" y="200">8×8 MNIST</text>
+  <text class="s c" x="70" y="217">64 pixels + bias</text>
+
+  <line class="ln" x1="124" y1="130" x2="152" y2="130" marker-end="url(#a)"/>
+
+  <!-- DAC -->
+  <rect class="box" x="156" y="95" width="104" height="70" rx="6"/>
+  <text class="h c" x="208" y="125">DAC</text>
+  <text class="s c" x="208" y="144">pixel → WL level</text>
+
+  <line class="ln" x1="260" y1="130" x2="292" y2="130" marker-end="url(#a)"/>
+
+  <!-- SRAM array, stacked x10 -->
+  <rect class="box" x="316" y="60" width="200" height="140" rx="4" opacity=".55"/>
+  <rect class="box" x="306" y="70" width="200" height="140" rx="4" opacity=".8"/>
+  <rect class="hi" x="296" y="80" width="200" height="140" rx="4"/>
+  <g stroke="#8fb3dd" stroke-width="1">
+    <path d="M296 108H496M296 136H496M296 164H496M296 192H496"/>
+    <path d="M329 80V220M362 80V220M395 80V220M428 80V220M461 80V220"/>
+  </g>
+  <text class="h c" x="396" y="242">6T SRAM array</text>
+  <text class="s c" x="396" y="259">65 rows × 6-bit weights, ×10 neurons</text>
+  <text class="s" x="522" y="72">×10</text>
+
+  <line class="ln" x1="522" y1="150" x2="556" y2="150" marker-end="url(#a)"/>
+  <text class="s c" x="539" y="140">BLB</text>
+
+  <!-- accumulator -->
+  <rect class="box" x="560" y="105" width="130" height="90" rx="6"/>
+  <text class="h c" x="625" y="137">Charge-sharing</text>
+  <text class="h c" x="625" y="156">accumulator</text>
+  <text class="s c" x="625" y="176">sums rows → V_acc</text>
+
+  <line class="ln" x1="690" y1="150" x2="716" y2="150" marker-end="url(#a)"/>
+
+  <!-- ADC -->
+  <rect class="box" x="720" y="115" width="80" height="70" rx="6"/>
+  <text class="h c" x="760" y="146">ADC</text>
+  <text class="s c" x="760" y="165">per neuron</text>
+
+  <line class="ln" x1="800" y1="150" x2="826" y2="150" marker-end="url(#a)"/>
+
+  <!-- software -->
+  <rect class="sw" x="830" y="110" width="130" height="80" rx="6"/>
+  <text class="h c" x="895" y="142">argmax</text>
+  <text class="s c" x="895" y="161">in Python</text>
+  <text class="s c" x="895" y="210">→ digit 0–9</text>
+
+  <!-- phases -->
+  <line x1="156" y1="282" x2="960" y2="282" stroke="#bbb" stroke-width="1"/>
+  <text class="s" x="156" y="276">control:</text>
+  <text class="s" x="214" y="276">load weights  →  compute (row by row)  →  output</text>
+  <text class="s" x="830" y="276">dashed = software</text>
+</svg>

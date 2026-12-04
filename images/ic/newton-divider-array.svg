@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Non-restoring array divider</title>
+  <desc id="d">Four rows of five cells. Each cell is an XOR gate feeding a mirror full adder. The divisor bits run down the columns; the quotient bit from each row controls the XOR gates of the next row, choosing add or subtract, so the XOR settles while the previous row is still rippling. Edge cells with unused outputs are trimmed. A conditional add-back row corrects a negative remainder.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <style>
+    .cell{fill:#e3eefb;stroke:#1f5fa8;stroke-width:1.4}
+    .trim{fill:#f7f9fc;stroke:#9ab;stroke-width:1.4;stroke-dasharray:4 3}
+    .box{fill:#f4f6f9;stroke:#444;stroke-width:1.5}
+    .ln{stroke:#444;stroke-width:1.3;fill:none}
+    .q{stroke:#c0392b;stroke-width:1.6;fill:none}
+    .s{font-size:12px;fill:#555}
+    .h{font-size:14px;font-weight:bold;fill:#222}
+    .m{font-size:12px;fill:#222;font-family:Menlo,Consolas,monospace}
+    .c{text-anchor:middle}
+  </style>
+
+  <!-- divisor bus labels -->
+  <text class="m c" x="190" y="22">D4=0</text>
+  <text class="m c" x="270" y="22">D3</text>
+  <text class="m c" x="350" y="22">D2</text>
+  <text class="m c" x="430" y="22">D1</text>
+  <text class="m c" x="510" y="22">D0</text>
+  <path class="ln" d="M190 28V330M270 28V330M350 28V330M430 28V330M510 28V330" stroke="#bbb"/>
+
+  <!-- rows: y = 50, 115, 180, 245 ; cells 56x42 centred on columns -->
+  <!-- row 0 (top) : trimmed top row except rightmost -->
+  <rect class="trim" x="162" y="50" width="56" height="42" rx="4"/>
+  <rect class="trim" x="242" y="50" width="56" height="42" rx="4"/>
+  <rect class="trim" x="322" y="50" width="56" height="42" rx="4"/>
+  <rect class="cell" x="402" y="50" width="56" height="42" rx="4"/>
+  <rect class="cell" x="482" y="50" width="56" height="42" rx="4"/>
+  <!-- row 1 -->
+  <rect class="trim" x="162" y="115" width="56" height="42" rx="4"/>
+  <rect class="cell" x="242" y="115" width="56" height="42" rx="4"/>
+  <rect class="cell" x="322" y="115" width="56" height="42" rx="4"/>
+  <rect class="cell" x="402" y="115" width="56" height="42" rx="4"/>
+  <rect class="cell" x="482" y="115" width="56" height="42" rx="4"/>
+  <!-- row 2 -->
+  <rect class="trim" x="162" y="180" width="56" height="42" rx="4"/>
+  <rect class="cell" x="242" y="180" width="56" height="42" rx="4"/>
+  <rect class="cell" x="322" y="180" width="56" height="42" rx="4"/>
+  <rect class="cell" x="402" y="180" width="56" height="42" rx="4"/>
+  <rect class="cell" x="482" y="180" width="56" height="42" rx="4"/>
+  <!-- row 3 -->
+  <rect class="cell" x="162" y="245" width="56" height="42" rx="4"/>
+  <rect class="cell" x="242" y="245" width="56" height="42" rx="4"/>
+  <rect class="cell" x="322" y="245" width="56" height="42" rx="4"/>
+  <rect class="cell" x="402" y="245" width="56" height="42" rx="4"/>
+  <rect class="cell" x="482" y="245" width="56" height="42" rx="4"/>
+
+  <!-- cell labels -->
+  <g class="s c" font-size="11">
+    <text x="190" y="76">⊕ FA</text><text x="270" y="76">⊕ FA</text><text x="350" y="76">⊕ FA</text><text x="430" y="76">⊕ FA</text><text x="510" y="76">⊕ FA</text>
+    <text x="190" y="141">⊕ FA</text><text x="270" y="141">⊕ FA</text><text x="350" y="141">⊕ FA</text><text x="430" y="141">⊕ FA</text><text x="510" y="141">⊕ FA</text>
+    <text x="190" y="206">⊕ FA</text><text x="270" y="206">⊕ FA</text><text x="350" y="206">⊕ FA</text><text x="430" y="206">⊕ FA</text><text x="510" y="206">⊕ FA</text>
+    <text x="190" y="271">⊕ FA</text><text x="270" y="271">⊕ FA</text><text x="350" y="271">⊕ FA</text><text x="430" y="271">⊕ FA</text><text x="510" y="271">⊕ FA</text>
+  </g>
+
+  <!-- dividend bits brought in on the right -->
+  <g class="m">
+    <text x="556" y="76">← A3</text><text x="556" y="141">← A2</text><text x="556" y="206">← A1</text><text x="556" y="271">← A0</text>
+  </g>
+
+  <!-- quotient bits out on the left, feeding next row control -->
+  <path class="q" d="M162 71H120" marker-end="url(#a)"/>
+  <path class="q" d="M162 136H120" marker-end="url(#a)"/>
+  <path class="q" d="M162 201H120" marker-end="url(#a)"/>
+  <path class="q" d="M162 266H120" marker-end="url(#a)"/>
+  <g class="m" fill="#c0392b"><text x="86" y="75">q3</text><text x="86" y="140">q2</text><text x="86" y="205">q1</text><text x="86" y="270">q0</text></g>
+  <path class="q" d="M140 71V104H548V115" stroke-dasharray="5 3"/>
+  <path class="q" d="M140 136V169H548V180" stroke-dasharray="5 3"/>
+  <path class="q" d="M140 201V234H548V245" stroke-dasharray="5 3"/>
+  <text class="s" x="566" y="108" fill="#c0392b">q selects add / subtract</text>
+  <text class="s" x="566" y="122" fill="#c0392b">for the next row</text>
+
+  <!-- correction -->
+  <path class="ln" d="M350 287V318" marker-end="url(#a)"/>
+  <rect class="box" x="162" y="322" width="376" height="40" rx="5"/>
+  <text class="h c" x="350" y="347">Remainder correction: add D back if q0 = 0</text>
+  <path class="ln" d="M350 362V392" marker-end="url(#a)"/>
+  <text class="m c" x="350" y="410">R[3:0]</text>
+
+  <!-- legend -->
+  <rect class="cell" x="600" y="300" width="22" height="16" rx="3"/><text class="s" x="630" y="313">XOR + mirror FA</text>
+  <rect class="trim" x="600" y="326" width="22" height="16" rx="3"/><text class="s" x="630" y="339">trimmed edge cell</text>
+  <text class="s" x="600" y="365">simplified; 5-bit internal</text>
+  <text class="s" x="600" y="380">path avoids sign overflow</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 290" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Newton's method engine, top level</title>
+  <desc id="d">f(x_n) and f'(x_n) enter as 4-bit inputs A and B. B passes through a zero checker, then a 4-bit non-restoring array divider with a worst-case bypass computes Q = A/B. Q is zero-extended to 5 bits and subtracted from the stored x_n by a 5-bit ripple-carry subtractor. A 5-bit register with synchronous reset stores x_{n+1} on each rising clock edge and feeds it back.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <style>
+    .box{fill:#f4f6f9;stroke:#444;stroke-width:1.5}
+    .hi{fill:#e3eefb;stroke:#1f5fa8;stroke-width:1.5}
+    .ln{stroke:#444;stroke-width:1.5;fill:none}
+    .h{font-size:15px;font-weight:bold;fill:#222}
+    .s{font-size:12px;fill:#555}
+    .m{font-size:13px;fill:#222;font-family:Menlo,Consolas,monospace}
+    .c{text-anchor:middle}
+  </style>
+
+  <!-- inputs -->
+  <text class="m" x="14" y="84">A = f(xₙ)</text>
+  <text class="s" x="14" y="100">[3:0]</text>
+  <text class="m" x="14" y="174">B = f′(xₙ)</text>
+  <text class="s" x="14" y="190">[3:0]</text>
+
+  <line class="ln" x1="96" y1="90" x2="300" y2="90" marker-end="url(#a)"/>
+  <line class="ln" x1="104" y1="170" x2="138" y2="170" marker-end="url(#a)"/>
+
+  <!-- zero checker -->
+  <rect class="box" x="142" y="140" width="118" height="60" rx="6"/>
+  <text class="h c" x="201" y="166">Zero check</text>
+  <text class="s c" x="201" y="184">B = 0 → B = 1</text>
+
+  <line class="ln" x1="260" y1="170" x2="300" y2="170" marker-end="url(#a)"/>
+
+  <!-- divider -->
+  <rect class="hi" x="304" y="60" width="170" height="150" rx="6"/>
+  <text class="h c" x="389" y="110">4-bit divider</text>
+  <text class="s c" x="389" y="130">non-restoring array</text>
+  <text class="s c" x="389" y="146">+ remainder correction</text>
+  <rect x="324" y="164" width="130" height="30" rx="4" fill="#fff" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+  <text class="s c" x="389" y="184">worst-case bypass</text>
+
+  <line class="ln" x1="474" y1="120" x2="520" y2="120" marker-end="url(#a)"/>
+  <text class="m c" x="497" y="110">Q</text>
+  <text class="s c" x="497" y="226">(remainder unused)</text>
+
+  <!-- zero extend -->
+  <rect class="box" x="524" y="95" width="96" height="50" rx="6"/>
+  <text class="m c" x="572" y="117">{0, Q}</text>
+  <text class="s c" x="572" y="134">C [4:0]</text>
+
+  <line class="ln" x1="620" y1="120" x2="656" y2="120" marker-end="url(#a)"/>
+
+  <!-- subtractor -->
+  <rect class="box" x="660" y="80" width="126" height="80" rx="6"/>
+  <text class="h c" x="723" y="110">5-bit subtract</text>
+  <text class="m c" x="723" y="130">D = Y − C</text>
+  <text class="s c" x="723" y="148">mirror-FA ripple</text>
+
+  <line class="ln" x1="786" y1="120" x2="822" y2="120" marker-end="url(#a)"/>
+
+  <!-- register -->
+  <rect class="box" x="826" y="80" width="120" height="80" rx="6"/>
+  <text class="h c" x="886" y="110">REG5</text>
+  <text class="s c" x="886" y="128">TG master-slave</text>
+  <text class="s c" x="886" y="144">sync reset</text>
+  <path class="ln" d="M826 145 l10 -7 l-10 -7"/>
+
+  <!-- clk/reset -->
+  <line class="ln" x1="886" y1="200" x2="886" y2="164" marker-end="url(#a)"/>
+  <text class="s c" x="886" y="215">CLK, RESET</text>
+
+  <!-- feedback Y -->
+  <path class="ln" d="M946 120 H966 V250 H640 V140 H656" marker-end="url(#a)"/>
+  <text class="m" x="700" y="270">Y = xₙ  (next cycle: xₙ₊₁)</text>
+</svg>
